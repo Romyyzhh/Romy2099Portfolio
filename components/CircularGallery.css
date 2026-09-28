@@ -1,0 +1,23 @@
+.circular-gallery {
+  width: 100%;
+  /* Fill the explicit-height wrapper the section provides, so plane sizing
+     (which is derived from the container height) is always deterministic. */
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.circular-gallery:active {
+  cursor: grabbing;
+}
+
+.circular-gallery canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.circular-gallery:active {
+  cursor: grabbing;
+}
