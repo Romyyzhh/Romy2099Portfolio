@@ -137,7 +137,7 @@ export default function Contact() {
                                             onChange={handleChange}
                                             required
                                             className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white/50 transition-colors"
-                                            placeholder="Romy"
+                                            placeholder="Your Name"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -149,7 +149,7 @@ export default function Contact() {
                                             onChange={handleChange}
                                             required
                                             className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white/50 transition-colors"
-                                            placeholder="Exp"
+                                            placeholder="Your Name"
                                         />
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@ export default function Contact() {
                                         onChange={handleChange}
                                         required
                                         className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white/50 transition-colors"
-                                        placeholder="themanofsolo@gmail.com"
+                                        placeholder="youremail@gmail.com"
                                     />
                                 </div>
 

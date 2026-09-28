@@ -103,7 +103,11 @@ export default function Hero() {
                     fill
                     priority
                     className="object-cover object-center"
-                    sizes="100vw"
+                    /* object-cover on a portrait viewport zooms the 16:9 source
+                        ~3×, so the rendered image is far wider than the viewport —
+                        declare that or Next serves an undersized, blurry file. */
+                    sizes="(max-width: 768px) 300vw, 100vw"
+                    quality={85}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/35" />
             </div>
@@ -249,7 +253,8 @@ export default function Hero() {
                     fill
                     priority
                     className="cover-person object-cover object-center"
-                    sizes="100vw"
+                    sizes="(max-width: 768px) 300vw, 100vw"
+                    quality={90}
                 />
             </div>
         </section>
