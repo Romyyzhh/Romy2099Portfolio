@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,11 +8,23 @@ import ScrollReveal from "./ScrollRevealComponent";
 import BlurText from "./BlurTextComponent";
 import CircularGallery from "./CircularGallery";
 import BemFstGallery, { IKMATIF_ITEMS, KKN_ITEMS } from "./BemFstGallery";
+import ShowMore, { ShowMoreButton } from "./ShowMore";
 
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
 }
+
+/** Items shown before the "Lebih banyak" button is pressed. */
+const OTHERS_INITIAL = 3;
+
+const OTHER_CREATIONS = [
+    { image: "/assets/aurora.jpg", text: "Shiny Green" },
+    { image: "/assets/aurorapurple.jpg", text: "Aurora Murasaki" },
+    { image: "/assets/aurora3.jpg", text: "Cliff Aurora" },
+    { image: "/assets/redeye.jpg", text: "Night Eye" },
+    { image: "/assets/redhorse.png", text: "Red Horse" },
+];
 
 function InstagramLink({ href, handle }: { href: string; handle: string }) {
     return (
@@ -39,33 +51,45 @@ export default function Experience() {
     const experiments = [
         {
             id: "001",
+            title: "Sidereal",
+            subtitle: "Jacket Landing Page",
+            image: "/assets/Sidereal.png",
+            link: "https://siderealjacket.vercel.app/",
+        },
+        {
+            id: "002",
             title: "Artoverse",
             subtitle: "Pinterest Web Like",
             image: "/assets/arto.png",
             link: "https://github.com/Romyyzhh/Artoverse-Pinterest-Web-Like-",
         },
         {
-            id: "002",
+            id: "003",
             title: "Gym Majapahitz",
             subtitle: "Gym Website",
             image: "/assets/gymm.PNG",
             link: "https://github.com/Romyyzhh/GymMajapahitz",
         },
         {
-            id: "003",
+            id: "004",
             title: "Furnishare",
             subtitle: "Marketplace",
             image: "/assets/uyguy.PNG",
             link: "https://github.com/Romyyzhh/MeubelUkirJepara",
         },
         {
-            id: "004",
+            id: "005",
             title: "Village Map Territory Area",
             subtitle: "Saripan Village Map",
             image: "/assets/map.PNG",
             link: "https://github.com/Romyyzhh/SIG-Journey-Maps",
         },
     ];
+
+    const [showAllCreations, setShowAllCreations] = useState(false);
+    const visibleCreations = showAllCreations
+        ? OTHER_CREATIONS
+        : OTHER_CREATIONS.slice(0, OTHERS_INITIAL);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -129,7 +153,10 @@ export default function Experience() {
                 </div>
 
                 {/* Experiments Grid - Stacked Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/20">
+                <ShowMore
+                    initial={2}
+                    className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/20"
+                >
                     {experiments.map((experiment) => (
                         <div
                             key={experiment.id}
@@ -140,17 +167,25 @@ export default function Experience() {
                                 EXPERIMENT_{experiment.id}
                             </div>
 
-                            {/* Middle: Image */}
+                            {/* Middle: Image — clicking the thumbnail opens the live project */}
                             <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-white/5 group-image">
-                                <Image
-                                    src={experiment.image}
-                                    alt={experiment.title}
-                                    fill
-                                    loading="lazy"
-                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
-                                {/* Overlay on hover */}
-                                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <a
+                                    href={experiment.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Open ${experiment.title}`}
+                                    className="absolute inset-0 block"
+                                >
+                                    <Image
+                                        src={experiment.image}
+                                        alt={experiment.title}
+                                        fill
+                                        loading="lazy"
+                                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                    />
+                                    {/* Overlay on hover */}
+                                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                </a>
 
                                 {/* View Clonable Button - Overlay */}
                                 <div className="absolute bottom-4 left-4 z-10">
@@ -180,7 +215,7 @@ export default function Experience() {
                             </div>
                         </div>
                     ))}
-                </div>
+                </ShowMore>
 
                 {/* Graphic Design Header */}
                 <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-12 mt-32">
@@ -299,14 +334,7 @@ export default function Experience() {
                     />
                     <div className="h-[50vh] w-full sm:h-[70vh]">
                         <CircularGallery
-                            items={[
-                                { image: "/assets/aurora.jpg", text: "Shiny Green" },
-                                { image: "/assets/aurorapurple.jpg", text: "Aurora Murasaki" },
-                                { image: "/assets/aurora3.jpg", text: "Cliff Aurora" },
-                                { image: "/assets/redeye.jpg", text: "Night Eye" },
-                                { image: "/assets/redhorse.png", text: "Red Horse" },
-
-                            ]}
+                            items={visibleCreations}
                             bend={0}
                             textColor="#ffffff"
                             borderRadius={0}
@@ -315,6 +343,16 @@ export default function Experience() {
                             scrollEase={0.08}
                         />
                     </div>
+
+                    {OTHER_CREATIONS.length > OTHERS_INITIAL && (
+                        <div className="mt-10 flex justify-center">
+                            <ShowMoreButton
+                                expanded={showAllCreations}
+                                hiddenCount={OTHER_CREATIONS.length - OTHERS_INITIAL}
+                                onClick={() => setShowAllCreations((value) => !value)}
+                            />
+                        </div>
+                    )}
                 </div>
             </div>
         </section>

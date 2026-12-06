@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import ShowMore from "./ShowMore";
+
+/** Posters shown before the "Lebih banyak" button is pressed. */
+const GALLERY_INITIAL = 2;
 
 interface BemItem {
     src: string;
@@ -81,7 +85,10 @@ export default function BemFstGallery({ items = BEM_ITEMS }: LightboxGridProps) 
     return (
         <div>
             {/* Grid — plain, quiet, poster-friendly (natural aspect, no crop) */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ShowMore
+                initial={GALLERY_INITIAL}
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            >
                 {items.map((item, i) => (
                     <button
                         key={item.src}
@@ -117,7 +124,7 @@ export default function BemFstGallery({ items = BEM_ITEMS }: LightboxGridProps) 
                         </div>
                     </button>
                 ))}
-            </div>
+            </ShowMore>
 
             {/* Lightbox */}
             {current && active !== null && (
